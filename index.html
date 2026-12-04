@@ -1,18 +1,217 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
-    <title>Teste Android</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para meu amor 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe1ef, #fce4ff, #fff0f5);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    margin: auto 0;
+    padding: 25px;
+    text-align: center;
+    background: rgba(255,255,255,.92);
+    border: 2px solid white;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #d77ca755;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #df79a7;
+    font-size: 25px;
+}
+
+p {
+    color: #bd7b9b;
+}
+
+.kitty {
+    width: 190px;
+    max-width: 85%;
+    height: 190px;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff9bc5, #e879ab);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.carta {
+    display: none;
+    background: #fff2f8;
+    border: 1px dashed #f2a3c4;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #ad547e;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    animation: aparecer .8s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 1;
+    animation: subir linear forwards;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Aplicativo conectado!</h1>
-    <p id="status">Carregando...</p>
 
-    <button onclick="testar()">Testar JavaScript</button>
+<div class="container">
 
-    <script src="script.js"></script>
+    <h1>♡ Oi, meu amor! ♡</h1>
+
+    <p>Preparei uma surpresa para você...</p>
+
+    <!-- MY MELODY ANIMADA -->
+    <img class="kitty"
+    src="https://media.tenor.com/7Q8Y6XvYvYAAAAAj/my-melody.gif"
+    alt="My Melody dançando"
+    onerror="this.src='https://media.tenor.com/images/7Q8Y6XvYvYAAAAAj/tenor.gif'">
+
+    <p>Você recebeu uma cartinha especial! 💌</p>
+
+    <button id="botao" onclick="abrirCarta()">
+        💗 Abrir cartinha 💗
+    </button>
+
+    <div class="carta" id="carta"></div>
+
+    <div class="footer">
+        Feito especialmente para você ♡
+    </div>
+
+</div>
+
+<script>
+
+// MENSAGEM SECRETA
+const mensagem = `Meu amor,
+
+Quero que você saiba o quanto é especial para mim.
+
+Você deixa meus dias mais bonitos e faz minha vida ser muito mais feliz.
+
+Sou muito feliz por ter você comigo. Espero que nunca esqueça o quanto é amada e importante para mim.
+
+Eu te amo muito! 💗
+
+Com carinho, do seu amor. ♡`;
+
+
+function abrirCarta() {
+
+    const carta = document.getElementById("carta");
+    const botao = document.getElementById("botao");
+
+    carta.textContent = mensagem;
+    carta.style.display = "block";
+
+    botao.style.display = "none";
+
+    // Desce suavemente até a carta
+    setTimeout(function() {
+        carta.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }, 150);
+}
+
+
+// CORAÇÕES FLUTUANTES
+function criarCoracao() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = ["💗", "💕", "💖", "💘", "💝"]
+    [Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(criarCoracao, 450);
+
+</script>
+
 </body>
 </html>
