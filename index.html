@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -24,7 +25,12 @@ body {
     justify-content: center;
     align-items: flex-start;
     font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #ffe1ef, #fce4ff, #fff0f5);
+
+    /* WALLPAPER */
+    background:
+        linear-gradient(rgba(0,0,0,.20), rgba(0,0,0,.20)),
+        url("wallpaper.jpeg") center center / cover fixed;
+
     overflow-x: hidden;
 }
 
@@ -37,7 +43,7 @@ body {
     background: rgba(255,255,255,.92);
     border: 2px solid white;
     border-radius: 25px;
-    box-shadow: 0 10px 35px #d77ca755;
+    box-shadow: 0 10px 35px #00000055;
     position: relative;
     z-index: 2;
 }
@@ -51,12 +57,14 @@ p {
     color: #bd7b9b;
 }
 
+/* IMAGEM ASA */
 .kitty {
     width: 190px;
     max-width: 85%;
     height: 190px;
     object-fit: contain;
     margin: 10px auto;
+    border-radius: 15px;
 }
 
 button {
@@ -65,7 +73,7 @@ button {
     padding: 15px;
     border: none;
     border-radius: 30px;
-    background: linear-gradient(90deg, #ff9bc5, #e879ab);
+    background: linear-gradient(90deg, #333333, #777777);
     color: white;
     font-size: 17px;
     font-weight: bold;
@@ -102,12 +110,14 @@ button:active {
     }
 }
 
+/* CORAÇÕES PRETOS E BRANCOS */
 .heart {
     position: fixed;
     bottom: -30px;
     pointer-events: none;
     z-index: 1;
     animation: subir linear forwards;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
 }
 
 @keyframes subir {
@@ -132,11 +142,10 @@ button:active {
 
     <p>tein uma surpresa hahahah</p>
 
-    <!-- MY MELODY ANIMADA -->
+    <!-- IMAGEM ASA -->
     <img class="kitty"
-    src="https://media1.tenor.com/m/rgyYrs4HYAYAAAAd/hello-kitty-dancing.gif"
-    alt="My Melody dançando"
-    onerror="this.src='https://media.tenor.com/images/7Q8Y6XvYvYAAAAAj/tenor.gif'">
+    src="asa.jpeg"
+    alt="Imagem especial">
 
     <p>Você recebeu uma cartinha especial! 💌</p>
 
@@ -173,7 +182,6 @@ function abrirCarta() {
 
     botao.style.display = "none";
 
-    // Desce suavemente até a carta
     setTimeout(function() {
         carta.scrollIntoView({
             behavior: "smooth",
@@ -183,15 +191,14 @@ function abrirCarta() {
 }
 
 
-// CORAÇÕES FLUTUANTES
+// CORAÇÕES PRETOS E BRANCOS
 function criarCoracao() {
 
     const heart = document.createElement("div");
 
     heart.className = "heart";
 
-    heart.textContent = ["💗", "💕", "💖", "💘", "💝"]
-    [Math.floor(Math.random() * 5)];
+    heart.textContent = Math.random() > 0.5 ? "🖤" : "🤍";
 
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.fontSize = (15 + Math.random() * 20) + "px";
