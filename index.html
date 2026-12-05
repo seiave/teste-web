@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -25,7 +26,6 @@ body {
     align-items: flex-start;
     font-family: 'Trebuchet MS', sans-serif;
 
-    /* WALLPAPER */
     background:
         linear-gradient(rgba(0,0,0,.20), rgba(0,0,0,.20)),
         url("wallpaper.jpeg") center center / cover fixed;
@@ -56,7 +56,6 @@ p {
     color: #bd7b9b;
 }
 
-/* IMAGEM ASA */
 .kitty {
     width: 190px;
     max-width: 85%;
@@ -64,6 +63,22 @@ p {
     object-fit: contain;
     margin: 10px auto;
     border-radius: 15px;
+}
+
+/* VIDEO YOUTUBE */
+.video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 15px 0;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 button {
@@ -109,7 +124,6 @@ button:active {
     }
 }
 
-/* CORAÇÕES PRETOS E BRANCOS */
 .heart {
     position: fixed;
     bottom: -30px;
@@ -146,6 +160,16 @@ button:active {
     src="asa.png"
     alt="Imagem especial">
 
+    <!-- VIDEO DO YOUTUBE -->
+    <div class="video">
+        <iframe
+            src="https://www.youtube.com/embed/GZZsBFyiUl8?autoplay=1&mute=1&playsinline=1"
+            title="Vídeo especial"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
     <p>Você recebeu uma cartinha especial! 💌</p>
 
     <button id="botao" onclick="abrirCarta()">
@@ -163,12 +187,12 @@ button:active {
 <script>
 
 // MENSAGEM SECRETA
-const mensagem = `Estamos em call agora
-mas isto iskreveno aki ahaha
-amo vose muito muito
-aserola abroba
-muamuamau limda limda a mulher mais limda
-mais limda desse bradilsik 😢😍😍
+const mensagem = `Oi limda
+mudei algumas coisas pois fiz muitu rapidu akaka
+tomara ki vose gosti gosti
+acho que sua mãe levou seu celular ou slakakaka
+Te amo muito minha garotinha
+papai ama muito ❤️❤️
 ass:kauagostoso`;
 
 
