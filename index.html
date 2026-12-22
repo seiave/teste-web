@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>para mia sapekinha</title>
+<title>para mia sapekinha 🖤</title>
 
 <style>
 * {
@@ -12,119 +12,200 @@
 }
 
 html {
-    min-height: 100%;
-    overflow-y: auto;
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 25px 15px;
+    padding: 35px 16px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     font-family: 'Trebuchet MS', sans-serif;
-
     background:
-        linear-gradient(rgba(0,0,0,.20), rgba(0,0,0,.20)),
-        url("wallpaper.jpeg") center center / cover fixed;
-
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+        url("wallpaper.jpeg") center / cover fixed;
+    color: white;
     overflow-x: hidden;
 }
 
+/* CARD PRINCIPAL */
+
 .container {
     width: 100%;
-    max-width: 420px;
-    margin: auto 0;
-    padding: 25px;
+    max-width: 390px;
+    padding: 28px 22px;
     text-align: center;
-    background: rgba(255,255,255,.94);
-    border: 2px solid white;
-    border-radius: 25px;
-    box-shadow: 0 10px 35px #00000055;
     position: relative;
     z-index: 2;
+
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 28px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 15px 50px #00000080;
+
+    animation: entrada 1s ease;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CABEÇALHO */
+
+.top {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #aaaaaa;
+    margin-bottom: 15px;
 }
 
 h1 {
-    color: #e77ba8;
-    font-size: 25px;
-    text-shadow: 1px 1px 2px #ffc6df;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 0;
+    color: white;
 }
 
-p {
-    color: #222222;
+.subtitle {
+    color: #c5c5c5;
+    font-size: 13px;
+    margin: 12px 0 22px;
+    letter-spacing: 1px;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: #ffffff80;
+    margin: 20px auto;
 }
 
 /* IMAGEM */
+
 .kitty {
-    width: 280px;
-    max-width: 90%;
-    height: 280px;
+    width: 100%;
+    max-width: 270px;
+    height: 270px;
     object-fit: contain;
-    margin: 10px auto;
     display: block;
-    border-radius: 30px;
+    margin: 15px auto;
+    border-radius: 22px;
+    filter: grayscale(100%);
+    animation: flutuar 4s ease-in-out infinite;
 }
 
-/* YOUTUBE PLAYER */
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* TEXTO */
+
+p {
+    color: #dedede;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* VIDEO */
+
 .video-box {
-    width: 100%;
-    margin: 18px auto;
+    margin: 22px 0;
     padding: 5px;
-    background: linear-gradient(135deg, #ffb4d2, #222222);
-    border-radius: 20px;
-    box-shadow: 0 6px 20px #00000030;
-    overflow: hidden;
+    border: 1px solid #ffffff35;
+    border-radius: 18px;
+    background: #00000070;
+    box-shadow: 0 8px 25px #00000050;
 }
 
 .video-box iframe {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    display: block;
     border: none;
-    border-radius: 15px;
+    border-radius: 13px;
 }
 
+/* BOTÃO */
+
 button {
-    display: block;
     width: 100%;
-    padding: 15px;
-    border: none;
+    padding: 16px;
+    margin-top: 12px;
+
+    border: 1px solid white;
     border-radius: 30px;
-    background: linear-gradient(90deg, #ed91b8, #333333);
-    color: white;
-    font-size: 17px;
+
+    background: white;
+    color: black;
+
+    font-size: 15px;
     font-weight: bold;
+    letter-spacing: 1px;
+
     cursor: pointer;
-    box-shadow: 0 4px 12px #00000020;
+    transition: .3s;
 }
 
 button:active {
-    transform: scale(.96);
+    transform: scale(.95);
+    background: #cccccc;
 }
 
-/* CARTINHA */
+/* CARTA */
+
 .carta {
     display: none;
-    background: linear-gradient(135deg, #fff2f8, #ffe1ed);
-    border: 1px dashed #e78bb0;
-    border-radius: 18px;
-    padding: 20px;
-    margin-top: 20px;
-    color: #222222;
-    line-height: 1.9;
+    margin-top: 22px;
+    padding: 23px 19px;
+
+    background: #f5f5f5;
+    color: #171717;
+
+    border-radius: 15px;
     text-align: left;
+    line-height: 2;
+    font-size: 14px;
+
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 25px #00000050;
     animation: aparecer .8s ease;
-    box-shadow: 0 5px 15px #e78bb033;
+}
+
+.carta::before {
+    content: "♡ UMA CARTA PARA VOCÊ";
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777;
+    margin-bottom: 18px;
 }
 
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -133,13 +214,14 @@ button:active {
 }
 
 /* CORAÇÕES */
+
 .heart {
     position: fixed;
     bottom: -30px;
     pointer-events: none;
     z-index: 1;
     animation: subir linear forwards;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,.2));
+    opacity: .7;
 }
 
 @keyframes subir {
@@ -149,11 +231,39 @@ button:active {
     }
 }
 
+/* RODAPÉ */
+
 .footer {
-    margin-top: 20px;
-    font-size: 12px;
-    color: #e77ba8;
+    margin-top: 25px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #bdbdbd;
 }
+
+.footer span {
+    color: white;
+}
+
+/* CELULAR */
+
+@media (max-width: 400px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 25px 17px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .kitty {
+        height: 240px;
+    }
+}
+
 </style>
 </head>
 
@@ -161,53 +271,62 @@ button:active {
 
 <div class="container">
 
-    <h1>oii minha garotinha 😍👀</h1>
+    <div class="top">♡ UMA KOISA LEGAU ♡</div>
 
-    <p>tein uma surpresa hahahah</p>
+    <h1>oii minha garotinha</h1>
 
-    <!-- IMAGEM ASA -->
-    <img class="kitty"
-    src="asa.png"
-    alt="Imagem especial">
-
-    <!-- VIDEO DO YOUTUBE -->
-    <div class="video-box">
-        <iframe
-            src="https://www.youtube.com/embed/zAB5AC9yhY0?playsinline=1&loop=1&playlist=zAB5AC9yhY0&controls=0&cc_load_policy=0"
-            title="Vídeo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
+    <div class="subtitle">
+        vejavejaveja
     </div>
 
-    <p>Você recebeu uma cartinha especial! 💌</p>
+    <div class="line"></div>
+
+    <img
+        class="kitty"
+        src="asa.png"
+        alt="Imagem especial"
+    >
+
+    <div class="line"></div>
+
+    <p>
+        para mia limdaa 🖤
+    </p>
+
+    <div class="video-box">
+
+        <iframe
+            src="https://www.youtube.com/embed/zAB5AC9yhY0?playsinline=1&loop=1&playlist=zAB5AC9yhY0&controls=0&cc_load_policy=0"
+            title="Vídeo especial"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+    <p>
+        existe uma cartinha esperando por você...
+    </p>
 
     <button id="botao" onclick="abrirCarta()">
-        Abrir cartinha ✉️
+        ♡ &nbsp; ABRIR CARTINHA
     </button>
 
     <div class="carta" id="carta"></div>
 
     <div class="footer">
-        Ti amu mijona 🖤
+        PARA <span>♡</span> VOSE
     </div>
 
 </div>
 
 <script>
 
-// MENSAGEM SECRET
-const mensagem = `oioi mia garotinha
-muitas saudadis hahaha
-vose é muitu limdalimda
-a mais limda dessi mundu interu
-kero kuidar di vose pra sempri haha
-mia nenemzinha fofuxa
-muito fofinha
-amu kada detalhi seu
-nossu primeiro beiju foi em 7 de agostu
-😍😢
-ass:kauagostoso`;
+const mensagem = `ooi mia nenemzinha
+muitas saudadis ja ahahah
+muamuamua eu ti amu
+gosto di hoji?
+ass: kauagostoso`;
 
 function abrirCarta() {
 
@@ -222,32 +341,38 @@ function abrirCarta() {
     setTimeout(function() {
         carta.scrollIntoView({
             behavior: "smooth",
-            block: "start"
+            block: "center"
         });
     }, 150);
 }
 
-// CORAÇÕES PRETOS E BRANCOS
+/* CORAÇÕES */
+
 function criarCoracao() {
 
     const heart = document.createElement("div");
 
     heart.className = "heart";
 
-    heart.textContent = Math.random() > 0.5 ? "🖤" : "🤍";
+    heart.textContent =
+        Math.random() > 0.5 ? "🖤" : "🤍";
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 16) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
 
     document.body.appendChild(heart);
 
     setTimeout(function() {
         heart.remove();
-    }, 9000);
+    }, 10000);
 }
 
-setInterval(criarCoracao, 450);
+setInterval(criarCoracao, 700);
 
 </script>
 
